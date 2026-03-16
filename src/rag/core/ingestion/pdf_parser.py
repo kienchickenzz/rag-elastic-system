@@ -12,7 +12,7 @@ from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
 from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 
 class PDFParser:

@@ -7,7 +7,7 @@ requires-python = ">=3.12,<4.0"
 dependencies = [
     # Core
     "python-dotenv>=1.2.2",
-    # Server    
+    # Server
     "fastapi>=0.128.0",
     "pyhumps>=3.8.0",
     "uvicorn>=0.40.0",
@@ -26,22 +26,20 @@ dependencies = [
     # guardrails-ai==0.4.0
     # pydantic-ai==0.0.1
     # validators==0.20.0
-
     # Document processing
     "pypdf==3.17.1",
     "pdfminer.six==20221105",
     "python-multipart==0.0.6",
-
     # Google Drive integration
     "google-api-python-client==2.108.0",
     "google-auth-httplib2==0.1.1",
     "google-auth-oauthlib==1.1.0",
-
     # Utilities
     "httpx==0.25.2",
     "aiofiles==23.2.1",
     "python-json-logger==2.0.7",
     "tenacity==8.2.3",
+    "langchain>=1.2.12",
 ]
 
 [tool.uv]

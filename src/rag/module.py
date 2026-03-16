@@ -53,13 +53,10 @@ class RagModule(IModule):
         config = context.config
 
         # Config values
-        elasticsearch_url = config.get_config(
-            "ELASTICSEARCH_URL",
-            "http://localhost:9200"
-        )
-        index_name = config.get_config("RAG_INDEX_NAME", "rag_documents")
-        llm_url = config.get_config("LLM_SERVICE_URL", "http://ollama:11434")
-        llm_model = config.get_config("LLM_MODEL_NAME", "tinyllama")
+        elasticsearch_url = config.require_config("ELASTICSEARCH_URL")
+        index_name = config.require_config("RAG_INDEX_NAME")
+        llm_url = config.require_config("LLM_SERVICE_URL")
+        llm_model = config.require_config("LLM_MODEL_NAME")
 
         logger.info(f"Initializing RAG module with ES: {elasticsearch_url}")
 

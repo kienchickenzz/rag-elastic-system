@@ -4,7 +4,7 @@ import logging
 import re
 from typing import Dict, List, Optional
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 # Try to import LangChain, fallback to custom implementation
 try:

@@ -6,29 +6,29 @@ import re
 import logging
 from typing import Dict, List
 
+
+logger = logging.getLogger("app")
+
 class PublicGoogleDriveClient:
     """Client for accessing public Google Drive folders without authentication."""
-    
-    def __init__(self):
-        self.logger = logging.getLogger(__name__)
     
     def extract_file_ids_from_folder(self, folder_url: str) -> List[str]:
         """Extract file IDs from public Google Drive folder."""
         try:
             response = requests.get(folder_url, timeout=30)
             if response.status_code != 200:
-                self.logger.error(f"Cannot access folder: {response.status_code}")
+                logger.error(f"Cannot access folder: {response.status_code}")
                 return []
             
             # Extract file IDs using regex
             file_id_pattern = r'data-id="([a-zA-Z0-9_-]{28,})"'
             file_ids = re.findall(file_id_pattern, response.text)
             
-            self.logger.info(f"Found {len(file_ids)} file IDs in public folder")
+            logger.info(f"Found {len(file_ids)} file IDs in public folder")
             return file_ids
             
         except Exception as e:
-            self.logger.error(f"Error extracting file IDs: {e}")
+            logger.error(f"Error extracting file IDs: {e}")
             return []
     
     def get_file_metadata_public(self, file_id: str) -> Dict:
@@ -52,15 +52,15 @@ class PublicGoogleDriveClient:
             
             if response.status_code == 200 and len(response.content) > 1000:
                 if response.content.startswith(b'%PDF'):
-                    self.logger.info(f"Successfully downloaded PDF {file_id} ({len(response.content)} bytes)")
+                    logger.info(f"Successfully downloaded PDF {file_id} ({len(response.content)} bytes)")
                     return response.content
                 else:
-                    self.logger.warning(f"Downloaded content for {file_id} is not a PDF")
+                    logger.warning(f"Downloaded content for {file_id} is not a PDF")
             else:
-                self.logger.error(f"Failed to download {file_id}: {response.status_code}")
+                logger.error(f"Failed to download {file_id}: {response.status_code}")
                 
         except Exception as e:
-            self.logger.error(f"Error downloading {file_id}: {e}")
+            logger.error(f"Error downloading {file_id}: {e}")
         
         return b""
     
@@ -72,14 +72,14 @@ class PublicGoogleDriveClient:
         file_ids = self.extract_file_ids_from_folder(folder_url)
         
         if not file_ids:
-            self.logger.warning("No file IDs found in public folder")
+            logger.warning("No file IDs found in public folder")
             return []
         
         pdf_data = []
         
         for file_id in file_ids:
             try:
-                self.logger.info(f"Downloading file {file_id}")
+                logger.info(f"Downloading file {file_id}")
                 content = self.download_public_file(file_id)
                 
                 if content:
@@ -96,10 +96,10 @@ class PublicGoogleDriveClient:
                     })
                     
             except Exception as e:
-                self.logger.error(f"Failed to process file {file_id}: {e}")
+                logger.error(f"Failed to process file {file_id}: {e}")
                 continue
         
-        self.logger.info(f"Successfully fetched {len(pdf_data)} PDFs from public folder")
+        logger.info(f"Successfully fetched {len(pdf_data)} PDFs from public folder")
         return pdf_data
 
 # Test the client

@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional
 import logging
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 class ContentSafetyGuardrails:
     """Content safety and moderation guardrails."""

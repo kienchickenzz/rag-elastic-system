@@ -10,7 +10,7 @@ from sentence_transformers import SentenceTransformer
 
 from ..indexing.elastic_client import ElasticsearchClient
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 
 class HybridRetriever:

@@ -5,7 +5,7 @@ from typing import Dict, Optional
 
 from elasticsearch import Elasticsearch
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 
 class ElasticsearchClient:

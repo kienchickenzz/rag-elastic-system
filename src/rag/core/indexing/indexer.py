@@ -9,7 +9,7 @@ from sentence_transformers import SentenceTransformer
 
 from .elastic_client import ElasticsearchClient
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 
 class DocumentIndexer:

@@ -5,7 +5,7 @@ import json
 import logging
 from typing import Dict, List, Optional
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 class CachedRetriever:
     """Simple in-memory cache for immediate performance boost."""

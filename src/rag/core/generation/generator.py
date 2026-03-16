@@ -6,7 +6,7 @@ from typing import Dict, List, Optional
 from .llm_client import LLMClient
 from ..guardrails.guardrails import ContentSafetyGuardrails
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 
 class AnswerGenerator:

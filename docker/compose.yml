@@ -85,49 +85,49 @@ services:
             "
         restart: "no"
 
-    api:
-        build:
-            context: ..
-            dockerfile: docker/dockerfile.api
-        container_name: rag-api
-        ports:
-        - "8000:8000"
-        environment:
-        - ELASTICSEARCH_URL=http://elasticsearch:9200
-        - LLM_SERVICE_URL=http://ollama:11434
-        - ENVIRONMENT=development
-        volumes:
-        - ../src:/app/src
-        - ../data:/app/data
-        depends_on:
-            elasticsearch:
-                condition: service_healthy
-            elasticsearch-setup:
-                condition: service_completed_successfully
-            # Temporarily disable Ollama dependency to test ELSER
-            # ollama:
-            #   condition: service_healthy
-            # ollama-setup:
-            #   condition: service_completed_successfully
-        networks:
-        - rag-network
+    # api:
+    #     build:
+    #         context: ..
+    #         dockerfile: docker/dockerfile.api
+    #     container_name: rag-api
+    #     ports:
+    #     - "8000:8000"
+    #     environment:
+    #     - ELASTICSEARCH_URL=http://elasticsearch:9200
+    #     - LLM_SERVICE_URL=http://ollama:11434
+    #     - ENVIRONMENT=development
+    #     volumes:
+    #     - ../src:/app/src
+    #     - ../data:/app/data
+    #     depends_on:
+    #         elasticsearch:
+    #             condition: service_healthy
+    #         elasticsearch-setup:
+    #             condition: service_completed_successfully
+    #         # Temporarily disable Ollama dependency to test ELSER
+    #         # ollama:
+    #         #   condition: service_healthy
+    #         # ollama-setup:
+    #         #   condition: service_completed_successfully
+    #     networks:
+    #     - rag-network
 
-    ui:
-        build:
-            context: ..
-            dockerfile: docker/dockerfile.ui
-        container_name: rag-ui
-        ports:
-        - "8501:8501"
-        environment:
-        - API_URL=http://api:8000
-        volumes:
-        - ../src:/app/src
-        depends_on:
-        - api
-        networks:
-        - rag-network
-        command: streamlit run src/ui/app.py --server.port=8501 --server.address=0.0.0.0
+    # ui:
+    #     build:
+    #         context: ..
+    #         dockerfile: docker/dockerfile.ui
+    #     container_name: rag-ui
+    #     ports:
+    #     - "8501:8501"
+    #     environment:
+    #     - API_URL=http://api:8000
+    #     volumes:
+    #     - ../src:/app/src
+    #     depends_on:
+    #     - api
+    #     networks:
+    #     - rag-network
+    #     command: streamlit run src/ui/app.py --server.port=8501 --server.address=0.0.0.0
 
     ollama:
         image: ollama/ollama:latest

@@ -9,9 +9,9 @@ from pydantic import BaseModel
 from src.base.exception.api.base import HTTPException, RestException
 
 
-# =============================================================================
+# ----------
 # EXCEPTION PAYLOADS
-# =============================================================================
+# ----------
 
 class ElasticsearchErrorPayload(BaseModel):
     """Payload cho Elasticsearch errors."""
@@ -42,9 +42,9 @@ class IndexingErrorPayload(BaseModel):
     errors: int = 0
 
 
-# =============================================================================
+# ----------
 # EXCEPTION CLASSES
-# =============================================================================
+# ----------
 
 class ElasticsearchConnectionError(HTTPException):
     """
