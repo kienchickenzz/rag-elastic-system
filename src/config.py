@@ -4,7 +4,7 @@ Cung cấp type-safe access và validation cho các config values.
 """
 import getpass
 import os
-from typing import List, Mapping, Optional
+from typing import Mapping, Optional
 
 
 TRUE_VALUES = ["1", "true", "yes"]
@@ -225,7 +225,7 @@ class Config:
         except ConfigValueMissingError:
             return default
 
-    def require_list(self, name: str, separator: str) -> List[str]:
+    def require_list(self, name: str, separator: str) -> list[str]:
         """
         Lấy config value dạng list bắt buộc.
 
@@ -234,7 +234,7 @@ class Config:
             separator (str): Ký tự phân cách các phần tử.
 
         Returns:
-            List[str]: Danh sách các giá trị.
+            list[str]: Danh sách các giá trị.
 
         Raises:
             ConfigValueMissingError: Nếu config không tồn tại.
@@ -249,22 +249,22 @@ class Config:
         except ValueError as err:
             raise ConfigInvalidValueError(f"value of {name} is not valid list: '{value}'") from err
 
-    def get_list(self, name: str, separator: str, default: List[str]) -> List[str]:
+    def get_list(self, name: str, separator: str, default: list[str]) -> list[str]:
         """
         Lấy config value dạng list với default fallback.
 
         Args:
             name (str): Tên của config key.
             separator (str): Ký tự phân cách các phần tử.
-            default (List[str]): Danh sách mặc định nếu không tìm thấy.
+            default (list[str]): Danh sách mặc định nếu không tìm thấy.
 
         Returns:
-            List[str]: Danh sách các giá trị hoặc default.
+            list[str]: Danh sách các giá trị hoặc default.
 
         Raises:
             ConfigInvalidDefaultError: Nếu default không phải list of strings.
         """
-        if not isinstance(default, List):
+        if not isinstance(default, list):
             raise ConfigInvalidDefaultError("Default value must be list")
 
         if not all(isinstance(item, str) for item in default):

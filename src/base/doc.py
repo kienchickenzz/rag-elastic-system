@@ -3,7 +3,7 @@ Module cung cấp base classes cho OpenAPI documentation tags.
 Định nghĩa Tag và TagEnum để tổ chức API endpoints trong Swagger.
 """
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Optional
 
 
 class Tag:
@@ -71,18 +71,18 @@ class TagEnum(Tag, Enum):
         return self._detail_
 
     @classmethod
-    def get_docs(cls) -> List[Dict[str, Any]]:
+    def get_docs(cls) -> list[dict[str, Any]]:
         """
         Lấy danh sách documentation cho tất cả tags trong enum.
 
         Returns:
-            List[Dict[str, Any]]: Danh sách các tag descriptions
+            list[dict[str, Any]]: Danh sách các tag descriptions
                 theo format OpenAPI specification.
         """
         return [cls._get_tag_description(item.detail) for item in cls]
 
     @staticmethod
-    def _get_tag_description(tag: Tag) -> Dict[str, Any]:
+    def _get_tag_description(tag: Tag) -> dict[str, Any]:
         """
         Chuyển đổi Tag thành dictionary format cho OpenAPI.
 
@@ -93,7 +93,7 @@ class TagEnum(Tag, Enum):
             Dict[str, Any]: Dictionary chứa name, description
                 và externalDocs (nếu có url).
         """
-        result: Dict[str, Any] = {"name": tag.name, "description": tag.description}
+        result: dict[str, Any] = {"name": tag.name, "description": tag.description}
 
         if tag.url:
             result["externalDocs"] = {"url": tag.url}
